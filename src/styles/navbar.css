@@ -1,0 +1,7 @@
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:6px max(5vw,16px);transition:box-shadow .3s}
+nav.sh{box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;font:25px Anton,sans-serif;letter-spacing:.02em;color:#fff;text-decoration:none;margin-right:auto}.logo b{font-weight:400;color:var(--red)}
+.logo .lg{transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.logo:hover .lg{transform:rotate(-14deg) scale(1.08)}
+nav .lk{color:#fff;text-decoration:none;font-weight:600;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center;position:relative}
+nav .lk::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--yel);transform:scaleX(0);transition:transform .25s}nav .lk:hover::after{transform:scaleX(1)}
+#who{font-size:14px;color:#bfe0e3}

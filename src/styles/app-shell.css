@@ -1,0 +1,44 @@
+/* APP (after login) — "training floor console": floating iron sidebar, chalk canvas, coral + blue signal colours */
+#side,#top{display:none}
+body.app{--bg:#f2f1ed;--card:#ffffff;--ink:#15171c;--mute:#6b707b;--line:#e6e2da;--soft:#f7f6f3;--pri:#ff5b3a;--pri2:#2f6bff;--ok:#12a87a;--warn:#f59f00;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,system-ui,sans-serif}
+html.dk body.app{--bg:#0b0d11;--card:#14171d;--ink:#eceef2;--mute:#8e95a1;--line:#242931;--soft:#191d24;color-scheme:dark}
+body.app #nav,body.app footer{display:none}
+body.app h1,body.app h2,body.app h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+body.app #side{display:flex;flex-direction:column;position:fixed;left:14px;top:14px;bottom:14px;width:248px;background:#15171c;color:#a6acb7;border-radius:24px;padding:18px 12px 12px;z-index:40;box-shadow:0 24px 60px #0f111633;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sb-logo{display:flex;align-items:center;gap:10px;font:22px Anton,sans-serif;letter-spacing:.02em;color:#fff;text-decoration:none;padding:2px 10px 18px}.sb-logo b{font-weight:400;color:var(--pri)}
+.sb-h{font-size:11.5px;font-weight:600;color:#6b7280;margin:16px 12px 6px}
+.sb-i{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:12px;background:none;color:inherit;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left;transition:background .2s,color .2s}
+.sb-i svg{flex:none;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sb-i:hover{background:#ffffff0d;color:#fff}
+.sb-i.on{background:var(--pri);color:#fff;box-shadow:0 8px 20px #ff5b3a55}
+.sb-i.on::after{content:"";position:absolute;right:12px;width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#ffffff0a}
+.sb-me .av{width:38px;height:38px;font-size:15px}.sb-me b{display:block;color:#fff;font-size:13.5px;line-height:1.2}.sb-me span{font-size:12px}
+.sb-me button{margin-left:auto;width:36px;height:36px;border-radius:10px;border:0;background:#ffffff12;color:#fff;cursor:pointer;display:grid;place-items:center}
+.sb-me button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+body.app #top{display:flex;position:sticky;top:0;margin-left:276px;min-height:76px;align-items:center;gap:10px;padding:12px 28px 12px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);z-index:30}
+.tt{margin-right:auto;min-width:0}.tt small{display:block;font-size:12.5px;color:var(--mute)}.tt b{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.srch{position:relative;width:min(280px,30vw)}.srch input{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px 0 38px;font:14px Inter,sans-serif;color:var(--ink)}
+.srch input{padding-left:38px!important}.srch svg{position:absolute;left:12px;top:12px;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2}
+.ib{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.ib:hover{transform:translateY(-1px)}.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:999px;background:var(--pri);color:#fff;font:700 11px/19px Inter;padding:0 5px;box-shadow:0 0 0 3px var(--bg)}
+.pb{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:3px 12px 3px 3px;cursor:pointer;min-height:42px;font:inherit}
+.pb .av{width:34px;height:34px;font-size:14px;border-radius:11px}.pb b{display:block;font-size:13px;line-height:1.15;text-align:left}.pb span{font-size:11.5px;color:var(--mute)}
+.wrapd{position:relative}
+.dd{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px #0f111630;padding:8px;z-index:50;animation:ddin .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes ddin{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.nh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}.nh b{font-size:15px}
+.ni{display:flex;gap:10px;padding:10px;border-radius:12px}.ni:hover{background:var(--soft)}.ni i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--line)}.ni.un i{background:var(--pri)}
+.ni b{display:block;font-size:13.5px}.ni span{font-size:12.5px;color:var(--mute)}
+.pp{text-align:center;padding:16px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}.pp .av{width:60px;height:60px;font-size:24px;margin:0 auto 8px;border-radius:18px}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:0 12px;border:0;background:none;border-radius:10px;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}.pr:hover{background:var(--soft)}
+.sw{width:40px;height:23px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+html.dk .sw{background:var(--pri)}html.dk .sw::after{transform:translateX(17px)}
+#hamb{display:none}#scrim{display:none}
+body.app .view{margin-left:276px}body.app .view>.band{padding:8px 28px 40px 16px}
+body.app #v-hostels h2,body.app #v-admin h2{font-size:24px}body.app #v-hostels .kick{display:none}body.app .hhead h2{font-family:Anton,sans-serif!important;font-size:48px!important}
+@media(max-width:960px){body.app #side{transform:translateX(-120%)}body.app.sbo #side{transform:none}
+ body.app.sbo #scrim{display:block;position:fixed;inset:0;background:#0007;z-index:35;animation:ddin .2s}
+ body.app #top,body.app .view{margin-left:0}body.app #top{padding:10px 14px}body.app .view>.band{padding:8px 14px 40px}#hamb{display:grid}.srch{display:none}.pb>div{display:none}.pb{padding:3px}}

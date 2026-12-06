@@ -1,0 +1,24 @@
+/* Design tokens + base elements for the public site */
+/* VOICE: launch-day sports brand: loud hero, calm and exact everywhere else
+   IDEA: bumper plates; every hostel is a coloured plate you pick off the rack
+   PICTURE: a barbell being lifted under a spotlight, dumbbells and a kettlebell in orbit
+   COLOUR and TYPE: bumper red field, iron navy, plate yellow accent; Anton + Barlow
+   LAYOUT: red hero, ticker, chalk-white bands (about, gyms, trainers), plate rack + detail board */
+:root{color-scheme:light dark;--bg:light-dark(#f5efe4,#071d22);--card:light-dark(#fffdf8,#0e2c33);--ink:light-dark(#14171f,#eef0f4);--mute:light-dark(#5b6170,#a3aab8);--line:light-dark(#e6dccb,#1d434b);--red:#ff5b3a;--navy:#0b3d47;--yel:#ffcf5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:22px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.kick{font-weight:700;color:var(--red);margin:0 0 6px}.lede{font-size:18px;color:var(--mute);max-width:62ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:700 16px Barlow,sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.btn.solid{background:var(--yel);color:#14171f;border-color:var(--yel)}.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{width:100%;font:16px Barlow,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
+.muted{color:var(--mute)}.small{font-size:13px}.view{display:none}.view.on{display:block;animation:vin .5s ease}
+@keyframes vin{from{opacity:0;transform:translateY(12px)}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}

@@ -1,0 +1,62 @@
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { useData } from './DataContext';
+import { hashPassword } from '../utils/crypto';
+import { DEMO_ACCOUNTS, HOSTELS } from '../data/constants';
+
+const AuthContext = createContext(null);
+
+/**
+ * Session lives in memory only, so every visit starts at the cover page and the login screen.
+ * session = { role: 'owner' } | { role: 'trainer', hostel, name } | { role: 'client', id }
+ */
+export function AuthProvider({ children }) {
+  const { hostel, clients } = useData();
+  const [session, setSession] = useState(null);
+
+  const login = useCallback(async (username, password) => {
+    const u = username.trim().toLowerCase(), h = await hashPassword(password);
+    if (u === DEMO_ACCOUNTS.owner.username && password === DEMO_ACCOUNTS.owner.password) return setSession({ role: 'owner' }), true;
+    if (u === DEMO_ACCOUNTS.trainer.username && password === DEMO_ACCOUNTS.trainer.password) {
+      const t = hostel(2).trainers.find((x) => /jammi/i.test(x.name)) || hostel(2).trainers[0];
+      if (t) return setSession({ role: 'trainer', hostel: 2, name: t.name }), true;
+    }
+    for (const i of HOSTELS) {
+      const t = hostel(i).trainers.find((x) => x.username && x.username.toLowerCase() === u && x.pin === h);
+      if (t) return setSession({ role: 'trainer', hostel: i, name: t.name }), true;
+    }
+    const c = Object.values(clients).find((x) => x.username.toLowerCase() === u && (x.id === 'demo' ? password === DEMO_ACCOUNTS.client.password : x.pin === h));
+    if (c) return setSession({ role: 'client', id: c.id }), true;
+    return false;
+  }, [hostel, clients]);
+
+  const logout = useCallback(() => setSession(null), []);
+
+  const me = useMemo(() => {
+    if (!session) return null;
+    if (session.role === 'owner') return { name: 'Platform Owner', username: 'owner', photo: '' };
+    if (session.role === 'trainer') {
+      const t = hostel(session.hostel).trainers.find((x) => x.name === session.name) || { name: session.name, spec: '', time: '', about: '', contact: '', photo: '' };
+      return { ...t, username: t.username || 'trainer', hostel: session.hostel };
+    }
+    return clients[session.id] || { name: 'Client', photo: '' };
+  }, [session, hostel, clients]);
+
+  const roleLabel = !session ? '' : session.role === 'owner' ? 'Platform owner' : session.role === 'trainer' ? `Trainer · MH-${session.hostel}` : 'Client';
+
+  return <AuthContext.Provider value={{ session, login, logout, me, roleLabel }}>{children}</AuthContext.Provider>;
+}
+
+export const useAuth = () => useContext(AuthContext);
+
+/** Clients visible to the current user: owner sees all, a trainer sees their own, a client sees themself. */
+export function useScopedClients() {
+  const { session } = useAuth();
+  const { clients } = useData();
+  return useMemo(() => {
+    const list = Object.values(clients).sort((a, b) => a.name.localeCompare(b.name));
+    if (!session) return [];
+    if (session.role === 'owner') return list;
+    if (session.role === 'trainer') return list.filter((c) => c.hostel === session.hostel && c.trainer === session.name);
+    return list.filter((c) => c.id === session.id);
+  }, [session, clients]);
+}
