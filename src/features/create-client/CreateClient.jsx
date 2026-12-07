@@ -14,7 +14,7 @@ import RoutineStep from './steps/RoutineStep';
 import ReviewStep from './steps/ReviewStep';
 import { generateDiet, generateRoutineDays, routineToText } from '../../utils/plans';
 import { splitLines } from '../../utils/fitness';
-import { hashPassword, newId } from '../../utils/crypto';
+import { clearPwOverride, hashPassword, newId } from '../../utils/crypto';
 import { imageToDataUrl } from '../../utils/image';
 
 const STEPS = ['Profile', 'Hostel & trainer', 'Goal & budget', 'Diet plan', 'Workout plan', 'Login & review'];
@@ -56,7 +56,7 @@ export default function CreateClient() {
     if (['owner', 'trainer'].includes(un) || Object.values(clients).some((c) => c.username.toLowerCase() === un && c.id !== w.id)) return toast('That username is taken.');
     const { password, routineDays, ...rest } = w;
     const client = { ...rest, username: w.username.trim(), name: w.name.trim(), routine: routineToText(routineDays), diet: w.diet || generateDiet(w, w.dietMode, hostel(w.hostel)), id: w.id && w.id !== 'demo' ? w.id : newId('c'), at: w.at || Date.now() };
-    if (password) client.pin = await hashPassword(password);
+    if (password) { client.pin = await hashPassword(password); clearPwOverride(client.username); }
     saveClient(client); toast(editing ? 'Client updated' : 'Client created'); nav('/app/clients/' + client.id);
   };
 

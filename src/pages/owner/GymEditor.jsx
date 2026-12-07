@@ -4,7 +4,7 @@ import { Page } from '../../components/layout/AppLayout';
 import { useData } from '../../context/DataContext';
 import { useToast } from '../../context/ToastContext';
 import { HOSTELS } from '../../data/constants';
-import { hashPassword } from '../../utils/crypto';
+import { clearPwOverride, hashPassword } from '../../utils/crypto';
 import { imageToDataUrl } from '../../utils/image';
 import { Box } from '../../components/common/AppBits';
 import Avatar from '../../components/common/Avatar';
@@ -27,7 +27,7 @@ export default function GymEditor() {
   const addPhotos = async (e) => { try { const imgs = []; for (const file of e.target.files) imgs.push(await upload(file, 900)); setF({ ...f, images: [...f.images, ...imgs] }); } catch (err) { toast(err.message); } };
   const save = async () => {
     const trainers = [];
-    for (const t of f.trainers) { const { pw, ...rest } = t; if (!rest.name.trim()) continue; if (pw) rest.pin = await hashPassword(pw); trainers.push(rest); }
+    for (const t of f.trainers) { const { pw, ...rest } = t; if (!rest.name.trim()) continue; if (pw) { rest.pin = await hashPassword(pw); clearPwOverride(rest.username); } trainers.push(rest); }
     saveHostel(sel, { gymName: f.gymName.trim(), timings: f.timings.trim(), types: f.types.split(',').map((x) => x.trim()).filter(Boolean), equipment: lines(f.equipment), requirements: lines(f.requirements), diet: lines(f.diet), images: f.images, trainers });
     toast(`MH-${sel} saved`);
   };

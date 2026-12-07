@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { useData } from './DataContext';
 import { hashPassword } from '../utils/crypto';
+import { storage } from '../services/storage';
 import { DEMO_ACCOUNTS, HOSTELS } from '../data/constants';
 
 const AuthContext = createContext(null);
@@ -13,21 +14,45 @@ export function AuthProvider({ children }) {
   const { hostel, clients } = useData();
   const [session, setSession] = useState(null);
 
+  // Passwords changed through "Forgot password" (username -> hash). Frontend-only: a real launch
+  // needs a server that verifies the person (email / OTP) before allowing a reset.
+  const pwCheck = (u, password, h, fallbackOk) => {
+    const o = storage.get('pwOverrides', {})[u];
+    return o ? o === h : fallbackOk;
+  };
+
   const login = useCallback(async (username, password) => {
     const u = username.trim().toLowerCase(), h = await hashPassword(password);
-    if (u === DEMO_ACCOUNTS.owner.username && password === DEMO_ACCOUNTS.owner.password) return setSession({ role: 'owner' }), true;
-    if (u === DEMO_ACCOUNTS.trainer.username && password === DEMO_ACCOUNTS.trainer.password) {
+    if (u === DEMO_ACCOUNTS.owner.username && pwCheck(u, password, h, password === DEMO_ACCOUNTS.owner.password)) return setSession({ role: 'owner' }), true;
+    if (u === DEMO_ACCOUNTS.trainer.username && pwCheck(u, password, h, password === DEMO_ACCOUNTS.trainer.password)) {
       const t = hostel(2).trainers.find((x) => /jammi/i.test(x.name)) || hostel(2).trainers[0];
       if (t) return setSession({ role: 'trainer', hostel: 2, name: t.name }), true;
     }
     for (const i of HOSTELS) {
-      const t = hostel(i).trainers.find((x) => x.username && x.username.toLowerCase() === u && x.pin === h);
+      const t = hostel(i).trainers.find((x) => x.username && x.username.toLowerCase() === u && pwCheck(u, password, h, x.pin === h));
       if (t) return setSession({ role: 'trainer', hostel: i, name: t.name }), true;
     }
-    const c = Object.values(clients).find((x) => x.username.toLowerCase() === u && (x.id === 'demo' ? password === DEMO_ACCOUNTS.client.password : x.pin === h));
+    const c = Object.values(clients).find((x) => x.username.toLowerCase() === u && pwCheck(u, password, h, x.id === 'demo' ? password === DEMO_ACCOUNTS.client.password : x.pin === h));
     if (c) return setSession({ role: 'client', id: c.id }), true;
     return false;
   }, [hostel, clients]);
+
+  const accountExists = useCallback((username) => {
+    const u = username.trim().toLowerCase();
+    if (!u) return false;
+    if (Object.values(DEMO_ACCOUNTS).some((a) => a.username === u)) return true;
+    if (HOSTELS.some((i) => hostel(i).trainers.some((x) => x.username && x.username.toLowerCase() === u))) return true;
+    return Object.values(clients).some((x) => x.username.toLowerCase() === u);
+  }, [hostel, clients]);
+
+  const resetPassword = useCallback(async (username, newPassword) => {
+    const u = username.trim().toLowerCase();
+    if (!accountExists(u)) return false;
+    const all = storage.get('pwOverrides', {});
+    all[u] = await hashPassword(newPassword);
+    storage.set('pwOverrides', all);
+    return true;
+  }, [accountExists]);
 
   const logout = useCallback(() => setSession(null), []);
 
@@ -43,7 +68,7 @@ export function AuthProvider({ children }) {
 
   const roleLabel = !session ? '' : session.role === 'owner' ? 'Platform owner' : session.role === 'trainer' ? `Trainer · MH-${session.hostel}` : 'Client';
 
-  return <AuthContext.Provider value={{ session, login, logout, me, roleLabel }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ session, login, logout, me, roleLabel, accountExists, resetPassword }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);
