@@ -6,13 +6,61 @@ a:hover>.ga-logo .ga-mark,.ga-logo:hover .ga-mark{transform:rotate(-14deg) scale
 .ga-anim .ga-g{stroke-dasharray:130;stroke-dashoffset:130;animation:gaDraw .9s .1s cubic-bezier(.6,0,.2,1) forwards}
 .ga-anim .ga-a{stroke-dasharray:70;stroke-dashoffset:70;animation:gaDraw .6s .7s ease forwards}
 .ga-anim .ga-bar{transform:translateX(-30px);opacity:0;animation:gaBar .6s 1.05s cubic-bezier(.2,1.4,.4,1) forwards}
+/* ---- Intro splash (see Splash.jsx for the timeline) ---- */
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;cursor:pointer;user-select:none}
+#splash .sp-panel{position:absolute;left:0;right:0;height:50.2%;background:#0e1014}
+#splash .sp-top{top:0}#splash .sp-bot{bottom:0}
+#splash .sp-fx{position:absolute;inset:0;pointer-events:none}
+#splash .sp-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,#ff5b3a2e,transparent 38%),radial-gradient(circle at 50% 45%,#1f232b,#15171c 55%,#0b0d11);animation:spGlow 4.4s ease-in-out both}
+#splash .sp-grid{position:absolute;inset:-20%;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(circle at 50% 50%,#000 10%,transparent 55%);mask:radial-gradient(circle at 50% 50%,#000 10%,transparent 55%);animation:spGrid 5s linear both}
+#splash .sp-embers i{position:absolute;bottom:-10px;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#ff8a4c;box-shadow:0 0 10px 2px #ff5b3a99;opacity:0;animation:spEmber var(--s) var(--d) ease-in infinite}
+#splash .sp-streak{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,#ff5b3a 30%,#ffd2c4 50%,#ff5b3a 70%,transparent);box-shadow:0 0 18px 3px #ff5b3a88;transform:scaleX(0);animation:spStreak 1.2s .05s cubic-bezier(.7,0,.2,1) both}
+#splash .sp-stage{position:relative;z-index:2}
+#splash .sp-logo{position:relative;width:150px;height:150px;margin:0 auto 22px;animation:spShake .45s 1.75s both}
+#splash .sp-mark{display:block;position:relative;z-index:2;filter:drop-shadow(0 0 0 #ff5b3a00);animation:spSpin 1.2s .3s cubic-bezier(.2,.8,.2,1) both,spPulse 2.4s 1.8s ease-in-out both}
+#splash .sp-mark .ga-g{stroke-dasharray:130;stroke-dashoffset:130;animation:gaDraw 1s .35s cubic-bezier(.6,0,.2,1) forwards}
+#splash .sp-mark .ga-a{stroke-dasharray:70;stroke-dashoffset:70;animation:gaDraw .5s 1.1s ease forwards}
+#splash .sp-mark .ga-bar{transform:translateX(-46px);opacity:0;animation:gaBar .35s 1.55s cubic-bezier(.2,1.6,.4,1) forwards}
+#splash .sp-ring{position:absolute;inset:0;border-radius:50%;border:3px solid #ff5b3a;opacity:0;animation:spRing 1.1s 1.25s cubic-bezier(.1,.7,.3,1) both}
+#splash .sp-ring.r2{border-color:#ffcf5c;border-width:2px;animation-delay:1.75s}
+#splash .sp-flash{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,#fff8 0,#ff5b3a44 30%,transparent 62%);opacity:0;animation:spFlash .6s 1.72s ease-out both}
+#splash .sp-wm{font:clamp(40px,8vw,68px)/1.05 Anton,Impact,sans-serif;letter-spacing:.05em;overflow:hidden;padding:.14em .3em;margin:-.14em 0;position:relative;perspective:600px}
+#splash .sp-wm .ch{display:inline-block;transform-origin:50% 100%;animation:spChar .65s calc(2s + var(--i)*55ms) cubic-bezier(.2,.9,.3,1.2) both,spGlint .5s calc(3.1s + var(--i)*45ms) ease-in-out both}
+#splash .sp-wm .red{color:#ff5b3a}
+#splash .sp-line{height:3px;width:200px;margin:14px auto 0;border-radius:3px;background:linear-gradient(90deg,#ff5b3a,#ffcf5c);transform:scaleX(0);animation:spLine .7s 2.9s cubic-bezier(.7,0,.2,1) both}
+#splash .sp-tag{margin-top:14px;color:#c3c8d0;font:600 15px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.28em;animation:spTag .9s 3.2s cubic-bezier(.2,.8,.2,1) both}
+#splash .sp-load{position:absolute;left:50%;bottom:44px;width:160px;height:2px;margin-left:-80px;background:#ffffff14;border-radius:2px;overflow:hidden;z-index:2}
+#splash .sp-load span{display:block;height:100%;background:#ff5b3a;transform-origin:left;animation:spLoad 4.3s linear both}
+#splash .sp-skip{position:absolute;right:22px;bottom:20px;z-index:2;color:#ffffff55;font:600 11px Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;animation:spTag .6s 1s both}
+#splash .sp-seam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;z-index:3;background:#ff5b3a;box-shadow:0 0 20px 4px #ff5b3a;transform:scaleX(0);opacity:0}
+/* exit: content zooms away, a red seam flashes, the screen splits open */
+#splash.out{pointer-events:none}
+#splash.out .sp-stage{animation:spStageOut .45s cubic-bezier(.6,0,.4,1) forwards}
+#splash.out .sp-fx,#splash.out .sp-load,#splash.out .sp-skip{animation:spFadeOut .35s ease forwards}
+#splash.out .sp-seam{animation:spSeam .6s .25s ease forwards}
+#splash.out .sp-top{animation:spOpenUp .65s .38s cubic-bezier(.7,0,.2,1) forwards}
+#splash.out .sp-bot{animation:spOpenDown .65s .38s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes gaDraw{to{stroke-dashoffset:0}}@keyframes gaBar{to{transform:none;opacity:1}}
-#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 45%,#1f232b,#15171c 60%,#0b0d11);display:grid;place-items:center;color:#fff;animation:sout .5s ease 1.8s forwards;text-align:center}
-#splash .sl{display:block;margin:0 auto 18px}
-#splash .wm{font:clamp(38px,7vw,56px) Anton,sans-serif;letter-spacing:.04em;overflow:hidden}#splash .wm b{font-weight:400;color:#ff5b3a}
-#splash .wm span{display:inline-block;animation:up .7s 1.1s cubic-bezier(.2,.8,.2,1) backwards}
-#splash .tag{margin-top:8px;color:#a6acb7;font:600 14px Barlow,sans-serif;animation:fade .6s 1.4s backwards}
-@keyframes sout{to{opacity:0;visibility:hidden}}@keyframes up{from{transform:translateY(105%)}}@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+@keyframes spGlow{from{opacity:0}to{opacity:1}}
+@keyframes spGrid{from{transform:scale(1.25);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+@keyframes spEmber{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh) translateX(30px);opacity:0}}
+@keyframes spStreak{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(.2);opacity:0}}
+@keyframes spSpin{from{transform:rotate(-200deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes spPulse{0%,100%{filter:drop-shadow(0 0 0 #ff5b3a00)}35%{filter:drop-shadow(0 0 22px #ff5b3acc)}}
+@keyframes spRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes spFlash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes spShake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+@keyframes spChar{from{transform:translateY(110%) rotateX(-85deg);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+@keyframes spGlint{50%{color:#fff;text-shadow:0 0 18px #ffb199,0 0 4px #fff}}
+@keyframes spLine{to{transform:scaleX(1)}}
+@keyframes spTag{from{opacity:0;letter-spacing:.7em}to{opacity:1}}
+@keyframes spLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spStageOut{to{transform:scale(1.35);opacity:0;filter:blur(8px)}}
+@keyframes spFadeOut{to{opacity:0}}
+@keyframes spSeam{0%{transform:scaleX(0);opacity:1}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes spOpenUp{to{transform:translateY(-100%)}}@keyframes spOpenDown{to{transform:translateY(100%)}}
+@keyframes up{from{transform:translateY(105%)}}@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){#splash *,#splash *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}#splash .sp-embers{display:none}#splash.out{animation:spFadeOut .4s forwards}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#15171c;color:#fff;padding:12px 18px;border-radius:14px;font:600 14px Inter,sans-serif;z-index:90;box-shadow:0 14px 34px #0004;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.ga-anim *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}}
