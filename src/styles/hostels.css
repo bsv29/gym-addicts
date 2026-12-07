@@ -4,14 +4,14 @@
 .plate::after{content:"";position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 4px #c9ced8}
 .plate:hover{transform:translateY(-6px) rotate(-12deg)}.plate.sel{transform:translateY(-8px) rotate(-20deg);outline:4px solid var(--ink);outline-offset:4px}
 .plate b{font:24px Anton,sans-serif;position:absolute;top:15%}.plate small{position:absolute;bottom:15%;font-weight:700;font-size:11px;text-align:center;max-width:76%;line-height:1.1}
-.hhead{color:#fff;border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 55%,#04191d))}
+.hhead{color:#fff;border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 55%,#07080b))}
 .hl{display:flex;gap:18px;align-items:center;position:relative;z-index:1}
 .hpl{flex:none;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,var(--navy) 0 16%,#ffffffcc 17% 21%,transparent 22%),var(--c);box-shadow:inset 0 0 0 9px #0003,0 0 0 3px #fff6;animation:spin 6s linear infinite}
 .facts{display:grid;grid-template-columns:repeat(4,auto);gap:8px;position:relative;z-index:1}.facts div{background:#0000002e;border:1px solid #ffffff2e;border-radius:14px;padding:10px 14px;backdrop-filter:blur(4px)}
 .facts span{display:block;font-size:12px;font-weight:700;opacity:.85}.facts b{font:20px Anton,sans-serif;white-space:nowrap}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px);margin-top:18px}
 .sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;margin-bottom:14px}.sh h3{margin:0;font-size:26px}
-.chips.big span{font-size:15px;padding:8px 16px;background:linear-gradient(90deg,var(--navy),#147a8a)}
+.chips.big span{font-size:15px;padding:8px 16px;background:linear-gradient(90deg,var(--navy),#22b59a)}
 .eq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
 .eq div{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;font-weight:600;transition:transform .25s}.eq div:hover{transform:translateX(4px)}
 .eq svg{flex:none;width:26px;height:26px;fill:var(--red)}
@@ -29,7 +29,7 @@ ol.req li::before{content:counter(r);flex:none;width:30px;height:30px;border-rad
 .swap>*{animation:fade .55s cubic-bezier(.2,.8,.2,1) backwards}.swap>*:nth-child(2){animation-delay:.08s}.swap>*:nth-child(3){animation-delay:.16s}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px 0}
 .gal img,.cs{flex:none;scroll-snap-align:start;width:min(360px,78vw);aspect-ratio:4/3;object-fit:cover;border-radius:16px}
-.cs{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),#14606d);color:#fff;display:grid;place-items:center;text-align:center}
+.cs{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),#2c3070);color:#fff;display:grid;place-items:center;text-align:center}
 .cs::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff26 50%,transparent 70%);animation:shim 2.4s infinite;transform:translateX(-100%)}
 @keyframes shim{to{transform:translateX(100%)}}
 .cs b{font:30px Anton,sans-serif;display:block}.cs svg{width:44px;height:44px;margin:0 auto 8px;display:block}

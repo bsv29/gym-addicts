@@ -1,7 +1,7 @@
 import { hostelColor } from '../../data/constants';
 import Avatar from './Avatar';
 
-const CAM = <svg viewBox="0 0 44 44"><rect x="4" y="12" width="36" height="24" rx="5" fill="none" stroke="#fff" strokeWidth="3" /><circle cx="22" cy="24" r="7" fill="none" stroke="#ffcf5c" strokeWidth="3" /><rect x="15" y="7" width="14" height="6" rx="2" fill="#fff" /></svg>;
+const CAM = <svg viewBox="0 0 44 44"><rect x="4" y="12" width="36" height="24" rx="5" fill="none" stroke="#fff" strokeWidth="3" /><circle cx="22" cy="24" r="7" fill="none" stroke="#2fd6a6" strokeWidth="3" /><rect x="15" y="7" width="14" height="6" rx="2" fill="#fff" /></svg>;
 const EQ = <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="3" height="6" rx="1" /><rect x="18" y="9" width="3" height="6" rx="1" /><rect x="6" y="7" width="3" height="10" rx="1" /><rect x="15" y="7" width="3" height="10" rx="1" /><rect x="9" y="11" width="6" height="2" /></svg>;
 
 /** Full public profile of one hostel gym. */

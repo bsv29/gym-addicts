@@ -1,17 +1,21 @@
 /**
- * GymAddicts mark: a kettlebell whose body carries a heartbeat line.
- * Iron (the handle) + volt (the bell) + a pulse: training that becomes a habit you can't quit.
- * Brand palette: graphite #0b0d10 · chalk #eeebe3 · volt #c6f24e · steel #5c6b82
+ * GymAddicts mark: an iris tile holding a dumbbell whose bar is a heartbeat.
+ * Iron on both sides, a pulse in the middle: training that turns into a habit you can't quit.
+ * Brand palette: graphite #0b0d10 · chalk #f1f0ec · iris #5d63f5 (light iris #7d83ff) · mint #2fd6a6 (sparingly)
  */
 export function LogoMark({ size = 36, animated = false, className = '' }) {
   return (
     <svg className={'ga-mark' + (animated ? ' ga-anim' : '') + (className ? ' ' + className : '')} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <path className="ga-g" pathLength="1" d="M18 31L16.2 19.5C15.4 14.6 18 11 23 11h18c5 0 7.6 3.6 6.8 8.5L46 31" fill="none" stroke="#eeebe3" strokeWidth="6" strokeLinecap="round" />
-      <g className="ga-bar">
-        <circle cx="32" cy="41" r="19" fill="#c6f24e" />
-        <rect x="19" y="56" width="26" height="5" rx="2.5" fill="#c6f24e" />
+      <rect className="ga-g" x="2" y="2" width="60" height="60" rx="18" fill="#5d63f5" />
+      <g className="ga-pl">
+        <rect x="9" y="22" width="6" height="20" rx="3" fill="#f1f0ec" />
+        <rect x="16" y="16" width="7.5" height="32" rx="3.5" fill="#f1f0ec" />
       </g>
-      <path className="ga-a" pathLength="1" d="M17 42h7l3.2-7.5 5.3 15 4.2-11.5 2.3 4H47" fill="none" stroke="#0b0d10" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <g className="ga-pr">
+        <rect x="40.5" y="16" width="7.5" height="32" rx="3.5" fill="#f1f0ec" />
+        <rect x="49" y="22" width="6" height="20" rx="3" fill="#f1f0ec" />
+      </g>
+      <path className="ga-a" pathLength="1" d="M23.5 32h3.2l2.4-6.5 3.8 13 2.6-8.5 1.4 2H40.5" fill="none" stroke="#2fd6a6" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

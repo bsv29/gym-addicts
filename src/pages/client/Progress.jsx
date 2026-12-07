@@ -40,7 +40,7 @@ export default function Progress() {
         <div style={{ marginTop: 16 }}><button className="b2 p" onClick={save}><Icon name="check" />Save log</button></div>
       </Box>
       <Box i={1} span="s4" title="Compliance" aside="all time">
-        <div style={{ display: 'grid', placeItems: 'center' }}><Ring value={compliance(logs)} max={100} label="eaten" color="#12a87a" /></div>
+        <div style={{ display: 'grid', placeItems: 'center' }}><Ring value={compliance(logs)} max={100} label="eaten" color="#22b59a" /></div>
         <div className="stat4" style={{ marginTop: 14 }}><div><span>Logs</span><b>{logs.length}</b></div><div><span>Streak</span><b>{streak}d</b></div></div>
       </Box>
       <Box i={2} title="Your food wall" aside="newest first">

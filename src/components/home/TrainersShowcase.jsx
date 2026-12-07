@@ -16,7 +16,7 @@ function TrainerCard({ t, hidden }) {
       <div className="tci">
         <span className="hb" style={{ background: hostelColor(t.hostel) }}>MH-{t.hostel}</span>
         <div className="tav"><Avatar person={t} />
-          <svg className="orb" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="#ffcf5c" strokeWidth="2" strokeDasharray="5 9" strokeLinecap="round" /><circle cx="56" cy="2" r="4" fill="#ff5b3a" /></svg>
+          <svg className="orb" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="54" fill="none" stroke="#2fd6a6" strokeWidth="2" strokeDasharray="5 9" strokeLinecap="round" /><circle cx="56" cy="2" r="4" fill="#5d63f5" /></svg>
         </div>
         <h3>{t.name}</h3><div className="sp">{t.spec}</div><span className="bt">{t.time}</span>
         <p>{t.about || `Coaches members at the MH-${t.hostel} gym.`}</p>

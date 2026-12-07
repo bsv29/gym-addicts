@@ -19,8 +19,8 @@ function Orbit() {
   return (
     <svg className="orb" viewBox="0 0 200 200" aria-hidden="true">
       <circle cx="100" cy="100" r="88" fill="none" stroke="#ffffff14" strokeDasharray="3 7" /><circle cx="100" cy="100" r="58" fill="none" stroke="#ffffff1c" />
-      <circle cx="100" cy="100" r="30" fill="#ff5b3a" /><circle cx="100" cy="100" r="19" fill="none" stroke="#0003" strokeWidth="5" /><circle cx="100" cy="100" r="7" fill="#15171c" />
-      <g className="o1">{[0, 1, 2].map((k) => <circle key={k} cx={100 + 88 * Math.cos(k * 2.09)} cy={100 + 88 * Math.sin(k * 2.09)} r={10 - k * 2} fill={['#2f6bff', '#ffcf5c', '#12a87a'][k]} />)}</g>
+      <circle cx="100" cy="100" r="30" fill="#5d63f5" /><circle cx="100" cy="100" r="19" fill="none" stroke="#0003" strokeWidth="5" /><circle cx="100" cy="100" r="7" fill="#15171c" />
+      <g className="o1">{[0, 1, 2].map((k) => <circle key={k} cx={100 + 88 * Math.cos(k * 2.09)} cy={100 + 88 * Math.sin(k * 2.09)} r={10 - k * 2} fill={['#3ba7f0', '#2fd6a6', '#22b59a'][k]} />)}</g>
       <g className="o2">{[0, 1].map((k) => <circle key={k} cx={100 + 58 * Math.cos(k * 3.14 + 1)} cy={100 + 58 * Math.sin(k * 3.14 + 1)} r="6" fill="#fff" />)}</g>
     </svg>
   );
@@ -56,21 +56,21 @@ export default function Overview() {
       </section>
       <Box i={1} span="s4" title="Today's compliance" aside="meals eaten vs logged">
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-          <Ring value={compliance(td)} max={100} label="today" color="#12a87a" />
+          <Ring value={compliance(td)} max={100} label="today" color="#22b59a" />
           <div className="lg">
-            <div><i style={{ background: '#12a87a' }} />Eaten<b>{td.filter((p) => p.ate).length}</b></div>
-            <div><i style={{ background: '#ff5b3a' }} />Skipped<b>{td.filter((p) => !p.ate).length}</b></div>
+            <div><i style={{ background: '#22b59a' }} />Eaten<b>{td.filter((p) => p.ate).length}</b></div>
+            <div><i style={{ background: '#d9688a' }} />Skipped<b>{td.filter((p) => !p.ate).length}</b></div>
             <div><i style={{ background: 'var(--line)' }} />Not logged<b>{Math.max(0, L.length * MEALS.length - td.length)}</b></div>
           </div>
         </div>
       </Box>
-      <Kpi i={2} icon="users" color="#ff5b3a" label={isOwner ? 'Active clients' : 'My clients'} value={L.length} sub={isOwner ? 'across all hostels' : 'assigned to you'} />
-      <Kpi i={3} icon="coach" color="#2f6bff" label={isOwner ? 'Trainers' : 'Block trainers'} value={isOwner ? trainers.length : hostel(session.hostel).trainers.length} sub={isOwner ? 'in 7 hostel gyms' : `in the MH-${session.hostel} gym`} />
-      <Kpi i={4} icon="cam" color="#f59f00" label="Meals logged today" value={td.length} sub="last 7 days"><Sparkline values={perDay} color="#f59f00" /></Kpi>
-      <Kpi i={5} icon="check" color="#12a87a" label="Overall compliance" value={compliance(logs)} suffix="%" sub="of logged meals eaten" />
+      <Kpi i={2} icon="users" color="#5d63f5" label={isOwner ? 'Active clients' : 'My clients'} value={L.length} sub={isOwner ? 'across all hostels' : 'assigned to you'} />
+      <Kpi i={3} icon="coach" color="#3ba7f0" label={isOwner ? 'Trainers' : 'Block trainers'} value={isOwner ? trainers.length : hostel(session.hostel).trainers.length} sub={isOwner ? 'in 7 hostel gyms' : `in the MH-${session.hostel} gym`} />
+      <Kpi i={4} icon="cam" color="#9b7bff" label="Meals logged today" value={td.length} sub="last 7 days"><Sparkline values={perDay} color="#9b7bff" /></Kpi>
+      <Kpi i={5} icon="check" color="#22b59a" label="Overall compliance" value={compliance(logs)} suffix="%" sub="of logged meals eaten" />
       {isOwner
         ? <Box i={6} span="s7" title="Clients per hostel" aside="all blocks"><VBars bars={HOSTELS.map((i) => ({ label: 'MH-' + i, value: L.filter((c) => c.hostel === i).length, color: hostelColor(i) }))} /></Box>
-        : <Box i={6} span="s7" title="Meals logged this week" aside="your clients"><VBars bars={perDay.map((v, i) => ({ label: DAYS[(new Date(d7[i]).getDay() + 6) % 7], value: v, color: i === 6 ? 'var(--pri)' : '#2f6bff' }))} /></Box>}
+        : <Box i={6} span="s7" title="Meals logged this week" aside="your clients"><VBars bars={perDay.map((v, i) => ({ label: DAYS[(new Date(d7[i]).getDay() + 6) % 7], value: v, color: i === 6 ? 'var(--pri)' : '#3ba7f0' }))} /></Box>}
       <Box i={7} span="s5" title="Goals mix" aside="by client goal">{L.length ? <Donut parts={goals} /> : <Empty>No clients yet.</Empty>}</Box>
       {isOwner
         ? <Box i={8} span="s6" title="Trainer load" aside="clients per trainer">{load.map(([t, n]) => <div className="lr" key={t.hostel + t.name}><Avatar person={t} size="sm" /><div><b>{t.name}</b><span>MH-{t.hostel} · {t.spec}</span></div><div className="ldb"><i style={{ width: `${(n / loadMax) * 100}%` }} /></div><em>{n}</em></div>)}</Box>

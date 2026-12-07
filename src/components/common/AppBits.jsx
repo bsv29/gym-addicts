@@ -89,7 +89,7 @@ export function TrainerCard({ t, hostel, i = 0, span = '', children }) {
   );
 }
 
-const MEAL_ICONS = [[/break/i, 'sun', '#f59f00'], [/lunch/i, 'food', '#12a87a'], [/pre/i, 'bolt', '#ff5b3a'], [/post/i, 'dumb', '#2f6bff'], [/dinner/i, 'moon', '#8b5cf6'], [/water/i, 'drop', '#0ea5e9'], [/snack|mid/i, 'cup', '#6b707b']];
+const MEAL_ICONS = [[/break/i, 'sun', '#9b7bff'], [/lunch/i, 'food', '#22b59a'], [/pre/i, 'bolt', '#5d63f5'], [/post/i, 'dumb', '#3ba7f0'], [/dinner/i, 'moon', '#8b5cf6'], [/water/i, 'drop', '#0ea5e9'], [/snack|mid/i, 'cup', '#6b707b']];
 export function mealStyle(label) {
   const m = MEAL_ICONS.find(([re]) => re.test(label));
   return m ? { icon: m[1], color: m[2] } : { icon: 'target', color: '#6b707b' };

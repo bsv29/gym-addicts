@@ -8,17 +8,17 @@ const EMPTY = { name: '', country: '', spec: TRAINING_TYPES[0], years: 2, cert: 
 function Globe() {
   return (
     <svg className="globe" viewBox="0 0 300 300" aria-hidden="true">
-      <defs><radialGradient id="gl" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#1d7684" /><stop offset="1" stopColor="#062a31" /></radialGradient><clipPath id="gc"><circle cx="150" cy="150" r="100" /></clipPath></defs>
+      <defs><radialGradient id="gl" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#3a3f8f" /><stop offset="1" stopColor="#062a31" /></radialGradient><clipPath id="gc"><circle cx="150" cy="150" r="100" /></clipPath></defs>
       <circle cx="150" cy="150" r="100" fill="url(#gl)" />
-      <g clipPath="url(#gc)" fill="none" stroke="#ffcf5c" strokeOpacity=".45" strokeWidth="1.5">
+      <g clipPath="url(#gc)" fill="none" stroke="#2fd6a6" strokeOpacity=".45" strokeWidth="1.5">
         {[0, -1.5, -3, -4.5].map((d) => <ellipse key={d} className="mer" cx="150" cy="150" rx="100" ry="100" style={{ animationDelay: d + 's' }} />)}
         <path d="M50 150h200M60 110h180M60 190h180M80 75h140M80 225h140" />
       </g>
-      <circle cx="150" cy="150" r="100" fill="none" stroke="#ffcf5c" strokeWidth="2" />
+      <circle cx="150" cy="150" r="100" fill="none" stroke="#2fd6a6" strokeWidth="2" />
       <ellipse cx="150" cy="150" rx="140" ry="44" fill="none" stroke="#ffffff22" strokeDasharray="4 8" transform="rotate(-20 150 150)" />
-      <g className="orbit"><circle cx="290" cy="150" r="9" fill="#ff5b3a" /><circle cx="290" cy="150" r="3.5" fill="#fff" /></g>
-      <g className="orbit b"><circle cx="20" cy="150" r="7" fill="#ffcf5c" /></g>
-      <circle className="pin" cx="118" cy="120" r="5" fill="#ff5b3a" /><circle className="pin" cx="190" cy="170" r="5" fill="#ff5b3a" style={{ animationDelay: '-.8s' }} /><circle className="pin" cx="150" cy="205" r="5" fill="#ff5b3a" style={{ animationDelay: '-1.6s' }} />
+      <g className="orbit"><circle cx="290" cy="150" r="9" fill="#5d63f5" /><circle cx="290" cy="150" r="3.5" fill="#fff" /></g>
+      <g className="orbit b"><circle cx="20" cy="150" r="7" fill="#2fd6a6" /></g>
+      <circle className="pin" cx="118" cy="120" r="5" fill="#5d63f5" /><circle className="pin" cx="190" cy="170" r="5" fill="#5d63f5" style={{ animationDelay: '-.8s' }} /><circle className="pin" cx="150" cy="205" r="5" fill="#5d63f5" style={{ animationDelay: '-1.6s' }} />
       <circle cx="190" cy="170" r="2" fill="#fff" /><text x="198" y="166" fontFamily="Barlow, sans-serif" fontWeight="700" fontSize="13" fill="#fff">VIT-AP</text>
     </svg>
   );
@@ -41,7 +41,7 @@ export default function JoinForm() {
         <Globe />
         <p className="kick" style={{ color: 'var(--yel)' }}>Join the team</p>
         <h2 style={{ fontSize: 'clamp(30px,3.6vw,44px)' }}>Trainers from anywhere in the world, welcome</h2>
-        <p style={{ color: '#cfe6e8', margin: 0 }}>Wherever you trained and wherever you're from, if you're a qualified coach you can apply to train students at a VIT-AP hostel gym.</p>
+        <p style={{ color: '#dcdde9', margin: 0 }}>Wherever you trained and wherever you're from, if you're a qualified coach you can apply to train students at a VIT-AP hostel gym.</p>
         <ul className="perks"><li>Coach motivated students across seven hostel gyms</li><li>Tell us the hostel and batch you'd like to run</li><li>Your profile reaches every student on GymAddicts</li></ul>
       </div>
       <form className="jf rv" onSubmit={submit}>

@@ -1,6 +1,6 @@
 /* Small adjustments for the React version */
 .side-mark{margin-top:28px}.side-mark svg{width:min(200px,50%)!important;height:auto}
-.streak-ic{width:56px;height:56px;border-radius:18px;background:#ff5b3a;display:grid;place-items:center}.streak-ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2}
+.streak-ic{width:56px;height:56px;border-radius:18px;background:#5d63f5;display:grid;place-items:center}.streak-ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2}
 .tick div span{display:inline}
 footer .ga-word{font-size:26px}
 .sb-logo .ga-word{font-size:21px}

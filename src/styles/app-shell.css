@@ -1,6 +1,6 @@
 /* APP (after login) — "training floor console": floating iron sidebar, chalk canvas, coral + blue signal colours */
 #side,#top{display:none}
-body.app{--bg:#f2f1ed;--card:#ffffff;--ink:#15171c;--mute:#6b707b;--line:#e6e2da;--soft:#f7f6f3;--pri:#ff5b3a;--pri2:#2f6bff;--ok:#12a87a;--warn:#f59f00;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,system-ui,sans-serif}
+body.app{--bg:#f2f1ed;--card:#ffffff;--ink:#15171c;--mute:#6b707b;--line:#e6e2da;--soft:#f7f6f3;--pri:#5d63f5;--pri2:#3ba7f0;--ok:#22b59a;--warn:#9b7bff;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,system-ui,sans-serif}
 html.dk body.app{--bg:#0b0d11;--card:#14171d;--ink:#eceef2;--mute:#8e95a1;--line:#242931;--soft:#191d24;color-scheme:dark}
 body.app #nav,body.app footer{display:none}
 body.app h1,body.app h2,body.app h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
@@ -10,7 +10,7 @@ body.app #side{display:flex;flex-direction:column;position:fixed;left:14px;top:1
 .sb-i{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:12px;background:none;color:inherit;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left;transition:background .2s,color .2s}
 .sb-i svg{flex:none;width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .sb-i:hover{background:#ffffff0d;color:#fff}
-.sb-i.on{background:var(--pri);color:#fff;box-shadow:0 8px 20px #ff5b3a55}
+.sb-i.on{background:var(--pri);color:#fff;box-shadow:0 8px 20px #5d63f555}
 .sb-i.on::after{content:"";position:absolute;right:12px;width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#ffffff0a}

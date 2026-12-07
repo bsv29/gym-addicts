@@ -34,9 +34,9 @@ export default function ClientToday() {
           </div>
         </div>
         <svg className="orb" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="88" fill="none" stroke="#ffffff14" strokeDasharray="3 7" /><g className="o1"><circle cx="188" cy="100" r="9" fill="#ffcf5c" /></g>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#ffffff14" strokeDasharray="3 7" /><g className="o1"><circle cx="188" cy="100" r="9" fill="#2fd6a6" /></g>
           <circle cx="100" cy="100" r="44" fill="none" stroke="#ffffff1c" strokeWidth="10" />
-          <circle cx="100" cy="100" r="44" fill="none" stroke="#ff5b3a" strokeWidth="10" strokeLinecap="round" strokeDasharray="276" strokeDashoffset={276 - (276 * done) / 5} transform="rotate(-90 100 100)" style={{ transition: 'stroke-dashoffset 1s' }} />
+          <circle cx="100" cy="100" r="44" fill="none" stroke="#5d63f5" strokeWidth="10" strokeLinecap="round" strokeDasharray="276" strokeDashoffset={276 - (276 * done) / 5} transform="rotate(-90 100 100)" style={{ transition: 'stroke-dashoffset 1s' }} />
           <text x="100" y="98" textAnchor="middle" fontFamily="Inter" fontWeight="700" fontSize="30" fill="#fff">{done}/5</text>
           <text x="100" y="118" textAnchor="middle" fontFamily="Inter" fontSize="11" fill="#b9bfca">meals eaten</text>
         </svg>
