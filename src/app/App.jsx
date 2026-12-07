@@ -37,9 +37,9 @@ export default function App() {
     <>
       <Splash />
       <Routes>
+        <Route path="login" element={<LoginPage />} />
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="login" element={<LoginPage />} />
           <Route path="hostels/:id?" element={<RequireLogin><HostelsPage /></RequireLogin>} />
         </Route>
         <Route path="app" element={<AppLayout />}>
