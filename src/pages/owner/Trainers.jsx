@@ -40,7 +40,7 @@ export default function Trainers() {
           {HOSTELS.map((i) => <button key={i} className={h === i ? 'on' : ''} style={{ '--c': hostelColor(i) }} onClick={() => setH(i)}><i />MH-{i} <span>{trainers.filter((t) => t.hostel === i).length}</span></button>)}
         </div>
         <label className="pro-search"><Icon name="search" /><input placeholder="Search trainers…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
-        <Link className="b2" to="/app/activity"><Icon name="spark" />Activity log</Link>
+        <Link className="b2" to="/app/activity"><Icon name="spark" />Audit trail</Link>
         <Link className="b2 p" to={'/app/gym-editor' + (h ? '?hostel=' + h : '')}><Icon name="plus" />Add trainer</Link>
       </div>
 

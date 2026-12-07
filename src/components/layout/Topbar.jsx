@@ -38,7 +38,7 @@ export default function Topbar({ onMenu }) {
           <input placeholder="Search clients…" aria-label="Search clients" value={params.get('q') || ''} onChange={(e) => nav('/app/clients' + (e.target.value ? '?q=' + encodeURIComponent(e.target.value) : ''), { replace: loc.pathname === '/app/clients' })} />
         </label>
       )}
-      {session.role === 'owner' && <button className={'ib' + (loc.pathname.startsWith('/app/activity') ? ' on' : '')} aria-label="Activity log" title="Activity log: who logged in and what they did" onClick={() => nav('/app/activity')}><Icon name="spark" /></button>}
+      {session.role === 'owner' && <button className={'ib' + (loc.pathname.startsWith('/app/activity') ? ' on' : '')} aria-label="Audit trail" title="Audit trail: who logged in and what they did" onClick={() => nav('/app/activity')}><Icon name="spark" /></button>}
       <button className="ib" aria-label="Toggle dark theme" onClick={toggle}><Icon name="moon" /></button>
       <div className="wrapd">
         <button className="ib" aria-label="Notifications" aria-expanded={open === 'n'} onClick={openNotes}><Icon name="bell" />{unread > 0 && <span className="badge">{unread}</span>}</button>
@@ -50,6 +50,7 @@ export default function Topbar({ onMenu }) {
         {open === 'p' && <div className="dd">
           <div className="pp"><Avatar person={me} /><b>{me.name}</b><div className="small muted">{roleLabel}{me.username ? ' · @' + me.username : ''}</div></div>
           <button className="pr" onClick={() => { setOpen(null); nav(session.role === 'trainer' ? '/app/profile' : '/app'); }}>My profile</button>
+          {session.role === 'owner' && <button className="pr" onClick={() => { setOpen(null); nav('/app/activity'); }}>Audit trail</button>}
           <button className="pr" onClick={toggle}>Dark theme <span className="sw" /></button>
           <button className="pr" style={{ color: 'var(--pri)' }} onClick={logout}>Logout</button>
         </div>}

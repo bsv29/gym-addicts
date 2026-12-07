@@ -26,11 +26,22 @@ const dayLabel = (t) => {
 };
 const TYPE = {
   login: ['out', 'Login', 'in'], logout: ['out', 'Logout', 'off'], meal: ['food', 'Meal', 'meal'],
-  client: ['users', 'Client', 'chg'], gym: ['edit', 'Gym', 'chg'], delete: ['trash', 'Removed', 'del'],
+  client: ['users', 'Client', 'chg'], gym: ['edit', 'Gym', 'chg'], delete: ['trash', 'Removed', 'del'], view: ['grid', 'Page view', 'pv'],
 };
-const FILTERS = [['all', 'Everything'], ['login', 'Logins'], ['meal', 'Meals'], ['chg', 'Changes']];
+const FILTERS = [['all', 'Everything'], ['login', 'Logins'], ['meal', 'Meals'], ['chg', 'Changes'], ['view', 'Pages opened']];
 
-/** Owner-only log: when each trainer and client logged in, and what they did. Opened from the top bar, not the sidebar. */
+/** Audit trail rows as a CSV download (opens in Excel / Google Sheets). */
+function exportCsv(rows, tab) {
+  const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [['Date', 'Time', 'Name', 'Role', 'Hostel', 'Username', 'Type', 'Action'].join(',')]
+    .concat(rows.map((e) => [new Date(e.at).toLocaleDateString(), new Date(e.at).toLocaleTimeString(), e.name, e.role, e.hostel ? 'MH-' + e.hostel : '', e.username || '', (TYPE[e.type] || [])[1] || e.type, e.action].map(esc).join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+  a.download = `gymaddicts-audit-${tab}s-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+/** Owner-only audit trail: when each trainer and client logged in, which pages they opened and what they changed. */
 export default function Activity() {
   const { activity, trainers, clients } = useData();
   const [params, setParams] = useSearchParams();
@@ -46,7 +57,7 @@ export default function Activity() {
     return base.map((p) => {
       const ev = mine.filter((e) => keyOf(e) === p.key || keyOf(e) === p.alt);
       const logins = ev.filter((e) => e.type === 'login');
-      return { ...p, last: ev[0]?.at || 0, lastLogin: logins[0]?.at || 0, logins: logins.length, actions: ev.length - logins.length - ev.filter((e) => e.type === 'logout').length };
+      return { ...p, last: ev[0]?.at || 0, lastLogin: logins[0]?.at || 0, logins: logins.length, actions: ev.filter((e) => !['login', 'logout', 'view'].includes(e.type)).length };
     }).sort((a, b) => b.last - a.last || a.name.localeCompare(b.name));
   }, [tab, trainers, clients, activity]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -57,6 +68,7 @@ export default function Activity() {
     if (kind === 'login' && !['login', 'logout'].includes(e.type)) return false;
     if (kind === 'meal' && e.type !== 'meal') return false;
     if (kind === 'chg' && !['client', 'gym', 'delete'].includes(e.type)) return false;
+    if (kind === 'view' && e.type !== 'view') return false;
     return !q || (e.name + ' ' + e.action).toLowerCase().includes(q.toLowerCase());
   }), [activity, tab, picked, kind, q]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -68,7 +80,7 @@ export default function Activity() {
   const kpis = [
     ['Logins today', ofTab.filter((e) => e.type === 'login' && e.at >= today).length],
     ['Active today', new Set(ofTab.filter((e) => e.at >= today).map(keyOf)).size + ' / ' + people.length],
-    ['Actions this week', ofTab.filter((e) => !['login', 'logout'].includes(e.type) && e.at >= today - 6 * DAY).length],
+    ['Actions this week', ofTab.filter((e) => !['login', 'logout', 'view'].includes(e.type) && e.at >= today - 6 * DAY).length],
     ['Never logged in', people.filter((p) => !p.lastLogin).length],
   ];
   const counts = { trainer: activity.filter((e) => e.role === 'trainer').length, client: activity.filter((e) => e.role === 'client').length };
@@ -78,8 +90,8 @@ export default function Activity() {
     <Page anim="activity">
       <div className="act-head">
         <div>
-          <h2>Activity log</h2>
-          <p>Who logged in, when, and what they did, kept separately for trainers and clients.</p>
+          <h2>Audit trail</h2>
+          <p>Every login, logout, page opened and change made, kept separately for trainers and clients. Only you can see this page.</p>
         </div>
         <div className="seg" role="tablist" data-on={tab}>
           <i className="seg-ind" />
@@ -114,6 +126,7 @@ export default function Activity() {
           <div className="act-ft">
             <div className="act-chips">{FILTERS.map(([k, l]) => <button key={k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{l}</button>)}</div>
             <label className="act-search"><Icon name="search" /><input placeholder="Search activity…" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+            <button className="b2" onClick={() => exportCsv(feed, tab)} disabled={!feed.length}><Icon name="out" />Export CSV</button>
           </div>
           {picked && <div className="act-pick">Showing <b>{picked.name}</b> only <button onClick={() => setPick(null)}>Show everyone</button></div>}
           <div className="act-tl">
