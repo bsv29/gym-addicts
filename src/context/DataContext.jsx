@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState } fro
 import { storage } from '../services/storage';
 import { sampleHostel } from '../data/sampleHostels';
 import { HOSTELS } from '../data/constants';
+import { sampleActivity } from '../data/sampleActivity';
 import { generateDiet, generateRoutineDays, routineToText } from '../utils/plans';
 
 const DataContext = createContext(null);
@@ -18,7 +19,13 @@ export function DataProvider({ children }) {
   const [clients, setClients] = useState(() => storage.get('clients', {}));
   const [progress, setProgress] = useState(() => storage.get('progress', []));
   const [applications, setApplications] = useState(() => storage.get('applications', []));
-  const [activity, setActivity] = useState(() => storage.get('activity', []));
+  const [activity, setActivity] = useState(() => {
+    const saved = storage.get('activity', []);
+    if (storage.get('activitySeeded', false)) return saved;
+    const seeded = [...saved, ...sampleActivity()].sort((a, b) => b.at - a.at);
+    storage.set('activity', seeded); storage.set('activitySeeded', true); return seeded;
+  });
+  const clearSampleActivity = useCallback(() => setActivity((prev) => { const next = prev.filter((e) => !e.sample); storage.set('activity', next); return next; }), []);
 
   /** Who is acting right now (set by AuthContext). Every change below is written to the activity log under them. */
   const actor = useRef(null);
@@ -60,7 +67,7 @@ export function DataProvider({ children }) {
   }, [logActivity]);
   const addApplication = useCallback((a) => setApplications((prev) => { const next = [...prev, a]; storage.set('applications', next); return next; }), []);
 
-  const value = { hostels, hostel, clients: allClients, trainers: allTrainers, progress, applications, activity, saveHostel, saveClient, deleteClient, addProgress, addApplication, logActivity, setActor };
+  const value = { hostels, hostel, clients: allClients, trainers: allTrainers, progress, applications, activity, clearSampleActivity, saveHostel, saveClient, deleteClient, addProgress, addApplication, logActivity, setActor };
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }
 
