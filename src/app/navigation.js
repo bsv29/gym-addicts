@@ -13,6 +13,7 @@ export function pageTitle(pathname, role) {
   if (pathname.endsWith('/edit')) return 'Edit client';
   if (pathname.startsWith('/app/clients/')) return 'Client';
   if (pathname.startsWith('/app/hostels')) return 'Hostel pages';
+  if (pathname.startsWith('/app/activity')) return 'Activity log';
   const prefix = flat.filter(([p]) => p !== '/app' && pathname.startsWith(p)).sort((a, b) => b[0].length - a[0].length)[0];
   return prefix ? prefix[1] : 'Overview';
 }

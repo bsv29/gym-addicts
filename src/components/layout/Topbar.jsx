@@ -38,6 +38,7 @@ export default function Topbar({ onMenu }) {
           <input placeholder="Search clients…" aria-label="Search clients" value={params.get('q') || ''} onChange={(e) => nav('/app/clients' + (e.target.value ? '?q=' + encodeURIComponent(e.target.value) : ''), { replace: loc.pathname === '/app/clients' })} />
         </label>
       )}
+      {session.role === 'owner' && <button className={'ib' + (loc.pathname.startsWith('/app/activity') ? ' on' : '')} aria-label="Activity log" title="Activity log: who logged in and what they did" onClick={() => nav('/app/activity')}><Icon name="spark" /></button>}
       <button className="ib" aria-label="Toggle dark theme" onClick={toggle}><Icon name="moon" /></button>
       <div className="wrapd">
         <button className="ib" aria-label="Notifications" aria-expanded={open === 'n'} onClick={openNotes}><Icon name="bell" />{unread > 0 && <span className="badge">{unread}</span>}</button>

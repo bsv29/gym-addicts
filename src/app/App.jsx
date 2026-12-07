@@ -12,6 +12,7 @@ import ClientDetail from '../pages/shared/ClientDetail';
 import Blocks from '../pages/owner/Blocks';
 import Trainers from '../pages/owner/Trainers';
 import GymEditor from '../pages/owner/GymEditor';
+import Activity from '../pages/owner/Activity';
 import MyBlock from '../pages/trainer/MyBlock';
 import TrainerProfile from '../pages/trainer/TrainerProfile';
 import Workout from '../pages/client/Workout';
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="new-client" element={<Only roles={STAFF}><CreateClient /></Only>} />
           <Route path="blocks" element={<Only roles={['owner']}><Blocks /></Only>} />
           <Route path="trainers" element={<Only roles={['owner']}><Trainers /></Only>} />
+          <Route path="activity" element={<Only roles={['owner']}><Activity /></Only>} />
           <Route path="gym-editor" element={<Only roles={['owner']}><GymEditor /></Only>} />
           <Route path="hostels/:id?" element={<Only roles={['owner']}><HostelsPage base="/app/hostels" /></Only>} />
           <Route path="block" element={<Only roles={['trainer']}><MyBlock /></Only>} />

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { storage } from '../services/storage';
 import { sampleHostel } from '../data/sampleHostels';
 import { HOSTELS } from '../data/constants';
@@ -18,6 +18,16 @@ export function DataProvider({ children }) {
   const [clients, setClients] = useState(() => storage.get('clients', {}));
   const [progress, setProgress] = useState(() => storage.get('progress', []));
   const [applications, setApplications] = useState(() => storage.get('applications', []));
+  const [activity, setActivity] = useState(() => storage.get('activity', []));
+
+  /** Who is acting right now (set by AuthContext). Every change below is written to the activity log under them. */
+  const actor = useRef(null);
+  const setActor = useCallback((a) => { actor.current = a; }, []);
+  const logActivity = useCallback((entry, who = actor.current) => {
+    if (!who) return;
+    const e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: Date.now(), ...who, ...entry };
+    setActivity((prev) => { const next = [e, ...prev].slice(0, 600); storage.set('activity', next); return next; });
+  }, []);
 
   /** Every hostel: the saved version if the owner has saved one, otherwise sample data. */
   const hostels = useMemo(() => Object.fromEntries(HOSTELS.map((i) => [i, savedHostels[i] || sampleHostel(i)])), [savedHostels]);
@@ -31,13 +41,26 @@ export function DataProvider({ children }) {
 
   const allTrainers = useMemo(() => HOSTELS.flatMap((i) => hostels[i].trainers.map((t) => ({ ...t, hostel: i }))), [hostels]);
 
-  const saveHostel = useCallback((i, data) => setSavedHostels((prev) => { const next = { ...prev, [i]: { ...data, sample: false, updated: Date.now() } }; storage.set('hostels', next); return next; }), []);
-  const saveClient = useCallback((c) => setClients((prev) => { const next = { ...prev, [c.id]: c }; storage.set('clients', next); return next; }), []);
-  const deleteClient = useCallback((id) => setClients((prev) => { const next = { ...prev }; delete next[id]; storage.set('clients', next); return next; }), []);
-  const addProgress = useCallback((p) => setProgress((prev) => { const next = [...prev, p]; storage.set('progress', next); return next; }), []);
+  const saveHostel = useCallback((i, data) => {
+    setSavedHostels((prev) => { const next = { ...prev, [i]: { ...data, sample: false, updated: Date.now() } }; storage.set('hostels', next); return next; });
+    logActivity({ type: 'gym', action: `Updated the MH-${i} gym page` });
+  }, [logActivity]);
+  const saveClient = useCallback((c) => {
+    setClients((prev) => { const next = { ...prev, [c.id]: c }; storage.set('clients', next); return next; });
+    logActivity({ type: 'client', action: (clients[c.id] ? 'Updated client ' : 'Added client ') + c.name });
+  }, [logActivity, clients]);
+  const deleteClient = useCallback((id) => {
+    const name = clients[id]?.name || 'a client';
+    setClients((prev) => { const next = { ...prev }; delete next[id]; storage.set('clients', next); return next; });
+    logActivity({ type: 'delete', action: 'Removed ' + name });
+  }, [logActivity, clients]);
+  const addProgress = useCallback((p) => {
+    setProgress((prev) => { const next = [...prev, p]; storage.set('progress', next); return next; });
+    logActivity({ type: 'meal', action: `${p.ate ? 'Ate' : 'Skipped'} ${p.meal || 'a meal'}${p.photo ? ' (with photo)' : ''}` });
+  }, [logActivity]);
   const addApplication = useCallback((a) => setApplications((prev) => { const next = [...prev, a]; storage.set('applications', next); return next; }), []);
 
-  const value = { hostels, hostel, clients: allClients, trainers: allTrainers, progress, applications, saveHostel, saveClient, deleteClient, addProgress, addApplication };
+  const value = { hostels, hostel, clients: allClients, trainers: allTrainers, progress, applications, activity, saveHostel, saveClient, deleteClient, addProgress, addApplication, logActivity, setActor };
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }
 
